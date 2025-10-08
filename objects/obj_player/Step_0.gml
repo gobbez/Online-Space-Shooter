@@ -7,12 +7,19 @@ function move_to() {
 
 if device_mouse_check_button(0, mb_left) 
 {
-	speed += 0.1;
-	if speed >= 5 
+	if point_distance(x, y, global.touch_x, global.touch_y) < 100
 	{
-		speed = 5;
+		motion_set(image_angle, speed);
 	}
-	move_to()
+	else 
+	{
+		speed += 0.1;
+		if speed >= 5 
+		{
+			speed = 5;
+		}
+		move_to()
+	}
 }
 else if speed >= 0.5 
 {
